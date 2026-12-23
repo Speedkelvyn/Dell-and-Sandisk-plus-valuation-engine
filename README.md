@@ -35,6 +35,14 @@ To put the app on the web (for example on Streamlit Community Cloud: repository 
 
 The same functions are available without the app: `from service import value_ticker, value_many` (in `engine/`).
 
+## Does it work? What the backtest found
+
+**As a stock picker, no.** On 12,218 valuations of 615 US companies (June 2013 to September 2025), using only filings, prices and yields known on each date, upside to fair value did not predict the next 12 months: its average rank correlation with later excess return is −0.011 (t = −0.26). Stocks called undervalued beat the S&P 500 by 3.1% on average and those called overvalued by 5.3%, so the call carries no information about relative return.
+
+**As a range, mostly yes.** The price a year later fell inside the 10th-to-90th percentile band 77% of the time against a target of 80%.
+
+The backtest has no analyst consensus or peer multiples, which the live tool uses, and its universe is companies that still exist. Use the engine to see what a price assumes and how wide the plausible range is, not to rank stocks. Details: [`backtest/WIDE_FINDINGS.md`](backtest/WIDE_FINDINGS.md).
+
 ## Worked examples: Dell and Sandisk
 
 | | Dell Technologies (DELL) | Sandisk (SNDK) |
@@ -50,7 +58,7 @@ The same functions are available without the app: `from service import value_tic
 | Earnings quality | Grade B | Grade C |
 | Previous valuation | 2026-10-16: $311.65 against $473.39, overvalued | 2026-10-20: $1,315.59 against $1,365.38, fairly valued |
 
-Dell's price fell 31% after Intel forecast PC units down 12% in 2026 and 10% in 2027 and chip stocks sold off; it now sits inside the DCF range, with fair value 15% below the price against 34% below in October. The value moved less: the segment model and consensus are unchanged, peer multiples fell with the sector, and the daily beta rose to 2.06. Today's price needs revenue growth about 2 points a year above consensus, or a 10.5% discount rate instead of 11.3%. Results for the third fiscal quarter come on 24 November.
+Dell's price fell 31% after Intel forecast PC units down 12% in 2026 and 10% in 2027 and chip stocks sold off; it now sits inside the DCF range, with fair value 15% below the price against 34% below in October. The value moved less: the segment model and consensus are unchanged, peer multiples fell with the sector, and the daily beta rose to 2.06. Today's price needs revenue growth about 2 points a year above consensus, or a 10.5% discount rate instead of 11.3%. Third-quarter results were due on 24 November, after this valuation, and are not in it.
 
 Sandisk's price fell 38% even as a record fiscal first quarter (revenue $11.0 billion, up 378%, and guidance of $12.2–12.6 billion) lifted consensus earnings: Kioxia said NAND price increases are slowing to flat, and memory stocks sold off after the election. The model's value rose; the price now assumes long-run operating margins near 11%, close to the four-year average, against the model's 41%. The call carries low confidence: the Beneish M-score of −0.72 sits in the manipulation zone and the memory cycle makes the Bull–Bear range wide. The shares split 8-for-1 on 20 November; divide per-share figures by 8 from then.
 
